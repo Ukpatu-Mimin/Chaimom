@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - CHAIMOM Luxury Perfumes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="animations.css">
+    <script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        lilac: '#E6D9F2',
+        lilacSoft: '#F3EDF9',
+        plum: '#110c17',
+        plumDark: '#3A2346',
+        gold: '#C9A24D'
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'serif'],
+        sans: ['Inter', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+
+<script>
+if (!localStorage.getItem('products')) {
+  const products = [
+    {
+      id: "velvet-rose",
+      name: "Velvet Rose",
+      price: 45000,
+      category: "perfumes",
+      brand: "chaimom",
+      image: "image/velvet-rose.png",
+      description: "A sensual blend of deep rose petals with warm amber undertones."
+    },
+    {
+      id: "oud-noir",
+      name: "Oud Noir",
+      price: 52000,
+      category: "perfumes",
+      brand: "chaimom",
+      image: "image/oud-noir.png",
+      description: "Bold oud layered with spices for a luxurious presence."
+    },
+    {
+      id: "luxe-gift-box",
+      name: "Luxury Gift Box",
+      price: 38000,
+      category: "gifts",
+      brand: "chaimom",
+      image: "image/gift-box.png",
+      description: "A curated gift box featuring fragrance, pouch, and accessories."
+    }
+  ];
+
+  localStorage.setItem("products", JSON.stringify(products));
+}
+</script>
+
+
+
+    <style>
+        .btn-primary { background: linear-gradient(135deg, #C9A24D 0%, #D4B068 100%); }
+        .filter-btn.active { background: #C9A24D; color: white; border-color: #C9A24D; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.95); }
+
+        .floating-chat {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #110c17, #3A2346);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  z-index: 9999;
+}
+
+.chat-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+}
+
+.chat-box {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 320px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+    </style>
+</head>
+<body class="bg-softgrey text-charcoal">
+
+    <!-- Navigation -->
+   <nav class="fixed top-0 w-full bg-white/80 backdrop-blur border-b border-black/5 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <a href="index.html" class="font-serif text-2xl tracking-wide">
+      CHAIMOM
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm">
+      <a href="index.html" class="hover:text-plum">Home</a>
+      <a href="shop.html" class="text-plum font-medium">Shop</a>
+      <a href="curate.html" class="hover:text-plum">Curate</a>
+      <a href="index.html#contact" class="hover:text-plum">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-5">
+
+      <a href="cart.html" class="relative">
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5"
+             viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M2.25 3h1.386a.75.75 0 01.728.584L5.25 7.5m0 0h13.5l-1.5 9h-12m0-9L6.75 21h10.5"/>
+        </svg>
+  <span id="cartCount"
+    class="absolute -top-2 -right-2 bg-plum text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+    0
+  </span>
+</a>
+<!-- 
+<button onclick="toggleDarkMode()" class="text-xl">🌙</button> -->
+
+
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-start justify-center pt-32">
+        <div class="glass-effect rounded-2xl p-8 max-w-2xl w-full mx-4 animate-scaleIn">
+            <div class="flex items-center gap-4 mb-6">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search for perfumes, brands, scents..." 
+                       class="flex-1 text-xl outline-none bg-transparent">
+                <button id="closeSearch" class="text-charcoal/40 hover:text-charcoal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="searchResults" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-12 px-6 bg-gradient-to-b from-lavender/30 to-white">
+        <div class="max-w-7xl mx-auto text-center animate-fadeInDown">
+            <h1 class="font-display text-5xl md:text-6xl text-charcoal mb-4">Discover Your Signature Scent</h1>
+            <p class="text-lg text-charcoal/70 max-w-2xl mx-auto">Explore our curated collection of luxury perfumes from the world's finest brands</p>
+        </div>
+    </section>
+
+    <!-- Filters & Products -->
+    <section class="py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Filter Bar -->
+            <div class="glass-effect rounded-2xl p-6 mb-8 animate-fadeInUp">
+                <div class="grid md:grid-cols-4 gap-4">
+                    <!-- Category Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Category</label>
+                        <select id="categoryFilter" class="w-full px-4 py-2 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="all">All Products</option>
+                            <option value="perfumes">Perfumes</option>
+                            <option value="gifts">Gift Sets</option>
+                            <option value="lifestyle">Lifestyle</option>
+                        </select>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Brand</label>
+                        <select id="brandFilter" class="w-full px-4 py-2 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="all">All Brands</option>
+                            <option value="tom-ford">Tom Ford</option>
+                            <option value="jo-malone">Jo Malone</option>
+                            <option value="creed">Creed</option>
+                            <option value="byredo">Byredo</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Price Range</label>
+                        <select id="priceFilter" class="w-full px-4 py-2 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="all">All Prices</option>
+                            <option value="0-40000">Under ₦40,000</option>
+                            <option value="40000-60000">₦40,000 - ₦60,000</option>
+                            <option value="60000-100000">₦60,000 - ₦100,000</option>
+                            <option value="100000">Above ₦100,000</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort -->
+                    <div>
+                        <label class="block text-sm font-medium text-charcoal mb-2">Sort By</label>
+                        <select id="sortFilter" class="w-full px-4 py-2 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A-Z</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Active Filters Display -->
+                <div id="activeFilters" class="flex flex-wrap gap-2 mt-4"></div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="flex items-center justify-between mb-6">
+                <p class="text-charcoal/70"><span id="productCount">0</span> products found</p>
+                <div class="flex gap-2">
+                    <button id="gridView" class="p-2 rounded-lg hover:bg-lavender transition active">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M10 3H3v7h7V3zm11 0h-7v7h7V3zM10 14H3v7h7v-7zm11 0h-7v7h7v-7z"/>
+                        </svg>
+                    </button>
+                    <button id="listView" class="p-2 rounded-lg hover:bg-lavender transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="hidden text-center py-20">
+                <div class="spinner mx-auto mb-4"></div>
+                <p class="text-charcoal/70">Loading products...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-20">
+                <svg class="w-24 h-24 mx-auto text-charcoal/20 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                </svg>
+                <h3 class="font-serif text-2xl text-charcoal mb-2">No products found</h3>
+                <p class="text-charcoal/70 mb-6">Try adjusting your filters</p>
+                <button onclick="clearFilters()" class="btn-primary px-6 py-3 rounded-full text-white font-medium">Clear Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-18 px-6 bg-lilac">
+        <div class="max-w-4xl mx-auto text-center text-black animate-fadeInUp">
+            <h2 class="font-serif text-2xl md:text-4xl mb-4 text-black pt-4">Stay in the Scent</h2>
+            <p class="text-lg mb-8 opacity-90">Subscribe to get exclusive offers and new arrival notifications</p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="flex-1 px-6 py-4 rounded-full focus:outline-none text-charcoal">
+                <button type="submit" class="bg-plum text-white px-8 py-4 rounded-full font-medium hover:bg-softgrey transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    
+
+
+<!-- Floating Chat -->
+<div class="floating-chat" onclick="openChatSelector()">
+  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+</div>
+
+<div id="chatSelector" class="hidden chat-modal-bg flex items-center justify-center">
+  <div class="bg-white rounded-2xl p-6 w-80">
+    <h3 class="font-serif text-xl mb-4">Chat with Chaimom</h3>
+
+    <button onclick="openSiteChat()"
+      class="w-full mb-3 py-3 rounded-full bg-gradient-to-r from-plum to-plumDark text-white">
+      On-site Chat
+    </button>
+
+    <a href="https://wa.me/2347041186365" target="_blank"
+      class="block text-center w-full py-3 rounded-full border border-plum text-plum">
+      WhatsApp Chat
+    </a>
+
+    <button onclick="closeChatSelector()" class="mt-4 text-sm opacity-60 w-full">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<div id="siteChatBox" class="hidden chat-box">
+  <div class="p-4 border-b flex justify-between items-center">
+    <p class="font-medium">Chaimom Support</p>
+    <button onclick="closeSiteChat()">✕</button>
+  </div>
+
+  <div id="chatMessages" class="chat-messages"></div>
+
+  <div class="p-3 border-t flex gap-2">
+    <input id="chatInput" class="flex-1 border rounded-full px-4 py-2">
+     <button type="button" onclick="handleUserSend()">Send</button>
+  </div>
+</div>
+
+<script>
+function handleUserSend() {
+  const input = document.getElementById("chatInput");
+  if (!input.value.trim()) return;
+
+  sendUserMessage(input.value);
+  input.value = "";
+  renderMessages("chatMessages");
+}
+</script>
+    
+
+    <script src="cart-manager.js"></script>
+    <script src="ui.js"></script>
+    <script src="chat-manager.js"></script>
+
+<script>
+const products = JSON.parse(localStorage.getItem('products')) || [];
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+const grid = document.getElementById('productsGrid');
+const count = document.getElementById('productCount');
+
+const categoryFilter = document.getElementById('categoryFilter');
+const brandFilter = document.getElementById('brandFilter');
+const priceFilter = document.getElementById('priceFilter');
+const sortFilter = document.getElementById('sortFilter');
+
+updateCartCount();
+applyFilters();
+
+/* ================= FILTER ENGINE ================= */
+
+function applyFilters() {
+  let filtered = [...products];
+
+  // CATEGORY
+  if (categoryFilter.value !== 'all') {
+    filtered = filtered.filter(p => p.category === categoryFilter.value);
+  }
+
+  // BRAND
+  if (brandFilter.value !== 'all') {
+    filtered = filtered.filter(p => p.brand === brandFilter.value);
+  }
+
+  // PRICE
+  if (priceFilter.value !== 'all') {
+    const val = priceFilter.value;
+
+    filtered = filtered.filter(p => {
+      if (val === "100000") return p.price >= 100000;
+      const [min, max] = val.split('-').map(Number);
+      return p.price >= min && p.price <= max;
+    });
+  }
+
+  // SORT
+  if (sortFilter.value === "price-low") {
+    filtered.sort((a, b) => a.price - b.price);
+  }
+  if (sortFilter.value === "price-high") {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+  if (sortFilter.value === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  renderProducts(filtered);
+}
+
+/* ================= RENDER ================= */
+
+function renderProducts(list) {
+  count.textContent = list.length;
+
+  if (!list.length) {
+    grid.innerHTML = "";
+    document.getElementById('emptyState').classList.remove('hidden');
+    return;
+  }
+
+  document.getElementById('emptyState').classList.add('hidden');
+
+  grid.innerHTML = list.map(product => `
+    <div class="bg-white rounded-2xl p-5 shadow hover:shadow-xl transition relative">
+
+      <a href="product.html?id=${product.id}" class="block group">
+        <div class="bg-lilacSoft rounded-xl p-4 mb-4">
+          <img src="${product.image}" class="h-40 mx-auto transition group-hover:scale-105">
+        </div>
+
+        <h3 class="font-medium group-hover:text-plum transition">
+          ${product.name}
+        </h3>
+
+        <p class="text-sm text-gray-500">
+          ₦${product.price.toLocaleString()}
+        </p>
+      </a>
+
+      <button
+        onclick="event.stopPropagation(); addToCartById('${product.id}')"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full
+               bg-gradient-to-br from-plum to-plumDark
+               text-white flex items-center justify-center shadow-lg">
+        🛒
+      </button>
+
+    </div>
+  `).join('');
+}
+
+/* ================= EVENTS ================= */
+
+[categoryFilter, brandFilter, priceFilter, sortFilter]
+  .forEach(el => el.addEventListener('change', applyFilters));
+
+/* ================= CART ================= */
+
+function addToCartById(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  cart.push(product);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').innerText = cart.length;
+}
+
+
+/* ================= CHAT FUNCTIONS (GLOBAL) ================= */
+
+function openChatSelector() {
+  document.getElementById('chatSelector').classList.remove('hidden');
+}
+
+function closeChatSelector() {
+  document.getElementById('chatSelector').classList.add('hidden');
+}
+
+function openSiteChat() {
+  closeChatSelector();
+  document.getElementById('siteChatBox').classList.remove('hidden');
+}
+
+function closeSiteChat() {
+  document.getElementById('siteChatBox').classList.add('hidden');
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('chatMessages');
+
+  if (!input.value.trim()) return;
+
+  messages.innerHTML += `
+    <div class="mb-2 text-right">
+      <span class="inline-block bg-plum text-white px-4 py-2 rounded-full text-sm">
+        ${input.value}
+      </span>
+    </div>
+  `;
+
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curate Your Scent - CHAIMOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lavender: '#E6D9F2',
+                        charcoal: '#1C1C1C',
+                        gold: '#C9A24D',
+                        softgrey: '#F5F5F5'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #F5F0FA 0%, #E6D9F2 50%, #D4C5E8 100%); }
+        .btn-primary { background: linear-gradient(135deg, #4B2E5A 0%, #3A2346 100%); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201, 162, 77, 0.4); }
+        .luxury-card { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(201, 162, 77, 0.2); }
+    </style>
+</head>
+<body class="bg-white text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html">
+                    <img src="image/IMG_2380-removebg-preview.png" alt="CHAIMOM" class="h-12 w-auto">
+                </a>
+                <a href="index.html" class="text-charcoal hover:text-gold transition font-medium">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="font-serif text-5xl md:text-6xl text-charcoal mb-6">
+                Curate Your Own Signature Scent
+            </h1>
+            <p class="text-xl text-charcoal/80 leading-relaxed">
+                Work one-on-one with our master perfumers to create a fragrance that's uniquely yours. 
+                A personalized experience that captures your essence in a bottle.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-serif text-4xl text-charcoal mb-16 text-center">How It Works</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-lavender rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="font-serif text-3xl text-gold">1</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Book Your Session</h3>
+                    <p class="text-charcoal/70 leading-relaxed">
+                        Fill out our booking form and tell us about your preferences. We'll schedule a consultation at your convenience.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-lavender rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="font-serif text-3xl text-gold">2</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Consultation</h3>
+                    <p class="text-charcoal/70 leading-relaxed">
+                        Meet with our perfumer to explore scents, discuss your lifestyle, and design your perfect fragrance profile.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-lavender rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="font-serif text-3xl text-gold">3</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Create & Enjoy</h3>
+                    <p class="text-charcoal/70 leading-relaxed">
+                        Your custom scent is crafted and bottled. Take home a fragrance that's exclusively yours.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="py-24 px-6 bg-lavender/20">
+        <div class="max-w-3xl mx-auto">
+            <div class="luxury-card rounded-3xl p-8 md:p-12">
+                <h2 class="font-serif text-4xl text-charcoal mb-8 text-center">Book Your Session</h2>
+                <p class="text-center text-charcoal/70 mb-12">
+                    Fill out the form below and we'll confirm your booking via WhatsApp
+                </p>
+
+                <form id="curateForm" class="space-y-6">
+                    <!-- Personal Info -->
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Full Name *</label>
+                        <input type="text" id="name" required 
+                               class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-charcoal font-medium mb-2">Email *</label>
+                            <input type="email" id="email" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-charcoal font-medium mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none"
+                                   placeholder="+234 800 000 0000">
+                        </div>
+                    </div>
+
+                    <!-- Preferences -->
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Preferred Date *</label>
+                        <input type="date" id="date" required 
+                               class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Preferred Time *</label>
+                        <select id="time" required 
+                                class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="">Select a time</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Scent Preferences</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Floral">
+                                <span>Floral</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Woody">
+                                <span>Woody</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Fresh/Citrus">
+                                <span>Fresh/Citrus</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Spicy">
+                                <span>Spicy</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Sweet">
+                                <span>Sweet</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="scent-pref mr-2" value="Musky">
+                                <span>Musky</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Occasion</label>
+                        <select id="occasion" 
+                                class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none">
+                            <option value="Everyday">Everyday Wear</option>
+                            <option value="Special Occasions">Special Occasions</option>
+                            <option value="Work/Professional">Work/Professional</option>
+                            <option value="Evening/Night Out">Evening/Night Out</option>
+                            <option value="Gift">Gift for Someone</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-charcoal font-medium mb-2">Additional Notes</label>
+                        <textarea id="notes" rows="4" 
+                                  class="w-full px-4 py-3 rounded-lg border border-charcoal/20 focus:border-gold focus:outline-none"
+                                  placeholder="Tell us more about your preferences, favorite scents, or any specific requirements..."></textarea>
+                    </div>
+
+                    <!-- Pricing Info -->
+                    <div class="bg-lavender/30 rounded-xl p-6">
+                        <h3 class="font-serif text-xl text-charcoal mb-3">Session Details</h3>
+                        <ul class="space-y-2 text-charcoal/80">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Duration: 60-90 minutes
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Includes: Consultation + 100ml Custom Perfume
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Price: ₦85,000
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary w-full py-4 rounded-full text-white font-medium text-lg">
+                        Book Now via WhatsApp
+                    </button>
+
+                    <p class="text-center text-sm text-charcoal/60">
+                        By submitting, you'll be redirected to WhatsApp to confirm your booking
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-serif text-4xl text-charcoal mb-16 text-center">Why Choose CHAIMOM</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="luxury-card rounded-2xl p-8 text-center">
+                    <svg class="w-16 h-16 text-gold mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Expert Perfumers</h3>
+                    <p class="text-charcoal/70">
+                        Our certified perfumers have years of experience crafting bespoke fragrances
+                    </p>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-8 text-center">
+                    <svg class="w-16 h-16 text-gold mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Premium Ingredients</h3>
+                    <p class="text-charcoal/70">
+                        Only the finest essential oils and fragrance compounds from around the world
+                    </p>
+                </div>
+
+                <div class="luxury-card rounded-2xl p-8 text-center">
+                    <svg class="w-16 h-16 text-gold mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    <h3 class="font-serif text-2xl text-charcoal mb-4">Truly Unique</h3>
+                    <p class="text-charcoal/70">
+                        Your formula is yours alone. We never replicate custom scents
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-lavender text-black py-2 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <!-- <img src="image/IMG_2380-removebg-preview.png" alt="CHAIMOM" class="h-10 w-auto mx-auto mb-4 brightness-0 invert"> -->
+            <p class="text-black/70">&copy; 2026 CHAIMOM. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('curateForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const occasion = document.getElementById('occasion').value;
+            const notes = document.getElementById('notes').value;
+
+            // Get selected scent preferences
+            const preferences = Array.from(document.querySelectorAll('.scent-pref:checked'))
+                                     .map(cb => cb.value)
+                                     .join(', ');
+
+            // Format message for WhatsApp
+            const message = `Hi Chaimom, I'd like to book a scent curation session:
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Preferred Date: ${date}
+Preferred Time: ${time}
+Scent Preferences: ${preferences || 'Not specified'}
+Occasion: ${occasion}
+Additional Notes: ${notes || 'None'}
+
+Please confirm my booking. Thank you!`;
+
+            // Encode and redirect to WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/2347041186365?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+    </script>
+</body>
+</html>

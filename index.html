@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chaimom — Luxury Perfume & Lifestyle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            lilac: '#E6D9F2',
+            lilacSoft: '#F3EDF9',
+            plum: '#4B2E5A',
+            plumDark: '#3A2346',
+            gold: '#C9A24D',
+            textDark: '#1F1A24',
+            textSoft: '#3A2E45'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+  .floating-chat {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #6A3F7C, #4B2E5A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(75, 46, 90, 0.35);
+    z-index: 60;
+  }
+
+  .chat-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 70;
+  }
+
+  .chat-box {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 340px;
+    max-height: 520px;
+    background: #fff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    z-index: 80;
+    overflow: hidden;
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .chat-bubble-user {
+    background: linear-gradient(135deg, #6A3F7C, #4B2E5A);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    max-width: 80%;
+    margin-left: auto;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .chat-bubble-admin {
+    background: #F3EDF9;
+    color: #1F1A24;
+    padding: 10px 14px;
+    border-radius: 14px 14px 14px 4px;
+    max-width: 80%;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  @keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+</style>
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#FAF9FC] text-textDark dark:bg-[#120D18] dark:text-[#F3EDF9] font-sans"></body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-[#120D18]/80 backdrop-blur border-b border-black/5">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <h1 class="font-serif text-2xl tracking-wide">CHAIMOM</h1>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex gap-8 text-sm">
+      <a href="#home" class="hover:text-plum">Home</a>
+      <a href="shop.html" class="hover:text-plum">Shop</a>
+      <a href="#about" class="hover:text-plum">About</a>
+      <a href="#contact" class="hover:text-plum">Visit Us</a>
+      <a href="#contact" class="hover:text-plum">Contact</a>
+    </nav>
+
+    
+
+    <div class="flex items-center gap-5">
+
+     <!-- Search -->
+  <button onclick="openSearch()" aria-label="Search">
+    <svg class="w-6 h-6 hover:text-plum transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    </svg>
+  </button>
+
+      <!-- Dark Mode -->
+      <button onclick="toggleDark()" class="text-lg">🌙</button>
+
+      <!-- Cart -->
+       <a href="cart.html" class="relative">
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5"
+             viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M2.25 3h1.386a.75.75 0 01.728.584L5.25 7.5m0 0h13.5l-1.5 9h-12m0-9L6.75 21h10.5"/>
+        </svg>
+  <span id="cartCount"
+    class="absolute -top-2 -right-2 bg-plum text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+    0
+  </span>
+</a>
+
+      <!-- Hamburger -->
+      <button class="md:hidden" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-6 space-y-4 text-sm">
+    <a href="#home" class="block">Home</a>
+    <a href="shop.html" class="block">Shop</a>
+    <a href="#about" class="block">About</a>
+    <a href="#contact" class="block">Visit Us</a>
+    <a href="#contact" class="block">Contact</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="bg-gradient-to-br from-lilac to-lilacSoft py-24">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+     <h2 class="font-serif text-4xl md:text-5xl mb-6 text-textDark">Your Signature Scent Awaits</h2>
+      <p class="text-[#6B6472] dark:text-black-300 mb-8">
+        Luxury perfumes and curated lifestyle pieces — crafted to express individuality.
+      </p>
+
+      <div class="flex gap-4">
+        <a href="shop.html"
+          class="px-8 py-3 rounded-full text-white bg-gradient-to-r from-plum to-plumDark shadow-lg">
+          Shop Perfumes
+        </a>
+        <a href="curate.html"
+          class="px-8 py-3 rounded-full border border-plum text-plum">
+          Curate Your Scent
+        </a>
+      </div>
+    </div>
+
+    <img src="image/grok-image-e202308f-7796-462c-83c9-539dbfa8622d-removebg-preview.png"
+      class="w-full max-w-md mx-auto">
+  </div>
+</section>
+
+<!-- ================= BEST SELLERS ================= -->
+<section class="py-24" id="shop">
+  <div class="max-w-7xl mx-auto px-6">
+    <h3 class="font-serif text-3xl mb-12 text-center">Best Selling Scents</h3>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <!-- Velvet Bloom -->
+      <a href="product.html?id=perfume-velvet"
+         class="group bg-white dark:bg-[#1B1422] rounded-2xl p-5 shadow hover:shadow-xl transition block">
+
+        <div class="relative">
+          <img src="image/front-view-bottle-designed-transparent-isolated-white-wall-removebg-preview.png"
+               class="h-40 mx-auto mb-4 transition group-hover:scale-105">
+
+          <button
+            onclick="event.preventDefault(); addToCartById('perfume-velvet')"
+            class="absolute top-3 right-3 w-10 h-10 rounded-full
+                   bg-gradient-to-br from-plum to-plumDark
+                   text-white flex items-center justify-center shadow-lg">
+            <!-- cart icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4
+                   M7 13l-1.5 7h13L17 13
+                   M9 21a1 1 0 100-2
+                   M17 21a1 1 0 100-2"/>
+            </svg>
+          </button>
+        </div>
+
+        <h4 class="font-medium mt-2">Velvet Bloom</h4>
+        <p class="text-sm text-gray-500">₦45,000</p>
+      </a>
+
+      <!-- Golden Aura -->
+      <a href="product.html?id=perfume-golden"
+         class="group bg-white dark:bg-[#1B1422] rounded-2xl p-5 shadow hover:shadow-xl transition block">
+
+        <div class="relative">
+          <img src="image/front-view-parfume-gold-colored-designed-beautiful-formed-light-wall-removebg-preview.png"
+               class="h-40 mx-auto mb-4 transition group-hover:scale-105">
+
+          <button
+            onclick="event.preventDefault(); addToCartById('perfume-golden')"
+            class="absolute top-3 right-3 w-10 h-10 rounded-full
+                   bg-gradient-to-br from-plum to-plumDark
+                   text-white flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4
+                   M7 13l-1.5 7h13L17 13
+                   M9 21a1 1 0 100-2
+                   M17 21a1 1 0 100-2"/>
+            </svg>
+          </button>
+        </div>
+
+        <h4 class="font-medium mt-2">Golden Aura</h4>
+        <p class="text-sm text-gray-500">₦52,000</p>
+      </a>
+
+      <!-- Midnight Pearl -->
+      <a href="product.html?id=perfume-midnight"
+         class="group bg-white dark:bg-[#1B1422] rounded-2xl p-5 shadow hover:shadow-xl transition block">
+
+        <div class="relative">
+          <img src="image/dark-glass-bottle-with-single-liquid-drop-generative-ai-removebg-preview.png"
+               class="h-40 mx-auto mb-4 transition group-hover:scale-105">
+
+          <button
+            onclick="event.preventDefault(); addToCartById('perfume-midnight')"
+            class="absolute top-3 right-3 w-10 h-10 rounded-full
+                   bg-gradient-to-br from-plum to-plumDark
+                   text-white flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4
+                   M7 13l-1.5 7h13L17 13
+                   M9 21a1 1 0 100-2
+                   M17 21a1 1 0 100-2"/>
+            </svg>
+          </button>
+        </div>
+
+        <h4 class="font-medium mt-2">Midnight Pearl</h4>
+        <p class="text-sm text-gray-500">₦60,000</p>
+      </a>
+
+      <!-- Soft Muse -->
+      <a href="product.html?id=perfume-soft"
+         class="group bg-white dark:bg-[#1B1422] rounded-2xl p-5 shadow hover:shadow-xl transition block">
+
+        <div class="relative">
+          <img src="image/front-view-purple-silver-bottle-designed-beautiful-isolated-white-desk-removebg-preview.png"
+               class="h-40 mx-auto mb-4 transition group-hover:scale-105">
+
+          <button
+            onclick="event.preventDefault(); addToCartById('perfume-soft')"
+            class="absolute top-3 right-3 w-10 h-10 rounded-full
+                   bg-gradient-to-br from-plum to-plumDark
+                   text-white flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4
+                   M7 13l-1.5 7h13L17 13
+                   M9 21a1 1 0 100-2
+                   M17 21a1 1 0 100-2"/>
+            </svg>
+          </button>
+        </div>
+
+        <h4 class="font-medium mt-2">Soft Muse</h4>
+        <p class="text-sm text-gray-500">₦39,000</p>
+      </a>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="shop.html"
+         class="px-10 py-3 rounded-full bg-gradient-to-r from-plum to-plumDark text-white shadow">
+        View Collection
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= ABOUT + STORY ================= -->
+<section id="about" class="bg-lilacSoft py-24">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <img src="image/IMG_2380-removebg-preview.png" class="w-64 mx-auto">
+    <div>
+      <h3 class="font-serif text-3xl mb-4">The Chaimom Story</h3>
+      <p class="text-[#6B6472] dark:text-black-300 leading-relaxed">
+        Chaimom is a luxury scent and lifestyle studio where perfumes are curated to reflect individuality —
+        blending elegance, femininity, and timeless beauty both online and in-store.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<section class="py-16 overflow-hidden">
+  <div class="whitespace-nowrap animate-marquee text-lg font-light opacity-70">
+    Dior • Chanel • Maison Francis Kurkdjian • YSL • Jo Malone • Tom Ford • Byredo • Kilian • Dior • Chanel • Maison Francis Kurkdjian • YSL • Jo Malone • Tom Ford • Byredo • Kilian • Dior • Chanel • Maison Francis Kurkdjian • YSL • Jo Malone • Tom Ford • Byredo • Kilian
+  </div>
+</section>
+
+<style>
+@keyframes marquee {
+  0% { transform: translateX(100%) }
+  100% { transform: translateX(-100%) }
+}
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+</style>
+
+<!-- ================= SERVICES ================= -->
+<section class="py-24">
+  <h3 class="font-serif text-3xl mb-12 text-center">Our Services</h3>
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+    <a href="#contact"
+      class="p-8 bg-white dark:bg-[#1B1422] rounded-2xl shadow hover:shadow-xl transition">
+      <h4 class="font-serif text-xl mb-2">Walk-In Store</h4>
+      <p>Experience our perfumes physically in-store.</p>
+    </a>
+
+    <a href="curate.html"
+      class="p-8 bg-white dark:bg-[#1B1422] rounded-2xl shadow hover:shadow-xl transition">
+      <h4 class="font-serif text-xl mb-2">Curate Your Scent</h4>
+      <p>Create a fragrance unique to you.</p>
+    </a>
+
+    <div class="p-8 bg-white dark:bg-[#1B1422] rounded-2xl shadow">
+      <h4 class="font-serif text-xl mb-2">Online Orders</h4>
+      <p>Nationwide delivery with premium packaging.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED COLLECTION ================= -->
+<section class="py-24 bg-lilacSoft">
+  <div class="max-w-7xl mx-auto px-6">
+    <h3 class="font-serif text-3xl mb-12 text-center">
+      Featured Lifestyle Collection
+    </h3>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <!-- Candle -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+        <a href="product.html?id=lifestyle-candle">
+          <img src="image/still-life-with-aroma-diffuser-moisturizing-air-burning-candles-removebg-preview.png"
+            class="h-56 w-full object-contain bg-white group-hover:scale-105 transition">
+        </a>
+        <div class="p-6">
+          <h4 class="font-medium mb-1  text-textDark">Luxury Scented Candle</h4>
+          <p class="text-sm text-gray-500 mb-4  text-textDark">₦28,000</p>
+          <a href="product.html?id=lifestyle-candle"
+            class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-plum to-plumDark text-white text-sm">
+            View Details
+          </a>
+        </div>
+      </div>
+
+      <!-- Fan -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+        <a href="product.html?id=lifestyle-fan">
+          <img src="image/modern-round-desk-fan-with-simple-background-removebg-preview (1).png"
+            class="h-56 w-full object-contain bg-white group-hover:scale-105 transition">
+        </a>
+        <div class="p-6">
+          <h4 class="font-medium mb-1  text-textDark">Portable Fan</h4>
+          <p class="text-sm text-gray-500 mb-4  text-textDark">₦35,000</p>
+          <a href="product.html?id=lifestyle-fan"
+            class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-plum to-plumDark text-white text-sm">
+            View Details
+          </a>
+        </div>
+      </div>
+
+      <!-- Gift -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+        <a href="product.html?id=gift-1">
+          <img src="image/white-gift-boxes-with-red-ribbon-removebg-preview.png"
+            class="h-56 w-full object-contain bg-white group-hover:scale-105 transition">
+        </a>
+        <div class="p-6">
+          <h4 class="font-medium mb-1  text-textDark">Signature Gift Box</h4>
+          <p class="text-sm text-gray-500 mb-4  text-textDark">₦50,000</p>
+          <a href="product.html?id=gift-1"
+            class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-plum to-plumDark text-white text-sm">
+            View Details
+          </a>
+        </div>
+      </div>
+
+      <!-- Beads -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-2xl transition group">
+        <a href="product.html?id=lifestyle-beads">
+          <img src="image/il_300x300.4695817026_1dto-removebg-preview.png"
+            class="h-56 w-full object-contain bg-white group-hover:scale-105 transition">
+        </a>
+        <div class="p-6">
+          <h4 class="font-medium mb-1  text-textDark">Beaded Accessories</h4>
+          <p class="text-sm text-gray-500 mb-4  text-textDark">₦22,000</p>
+          <a href="product.html?id=lifestyle-beads"
+            class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-plum to-plumDark text-white text-sm">
+            View Details
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CEO ================= -->
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <img src="image/DAVa-(2)-Edit_114235.jpg" class="rounded-3xl shadow-xl">
+    <div>
+      <h2 class="font-serif text-4xl mb-6">Meet The CEO</h2>
+      <p class="opacity-80 leading-relaxed">
+        CHAIMOM was born from a passion for scent, beauty and intentional living.
+        Each creation is thoughtfully curated to tell a story and evoke emotion.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="bg-lilacSoft py-24">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+    <form class="bg-white dark:bg-[#1B1422] p-8 rounded-2xl shadow">
+      <h4 class="font-serif text-2xl mb-6">Contact Us</h4>
+      <input class="w-full mb-4 p-3 rounded border" placeholder="Your Name">
+      <input class="w-full mb-4 p-3 rounded border" placeholder="Email">
+      <textarea class="w-full mb-4 p-3 rounded border" placeholder="Message"></textarea>
+      <button class="px-6 py-3 rounded-full bg-gradient-to-r from-plum to-plumDark text-white">Send</button>
+    </form>
+
+    <div>
+      <h4 class="font-serif text-2xl mb-4">Visit Our Store</h4>
+      <p>6 Trans Amadi Industrial Layout, Port Harcourt</p>
+      <iframe class="mt-6 w-full h-64 rounded-2xl"
+        src="https://maps.google.com/maps?q=6%20Trans%20Amadi%20Industrial%20Layout&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-[#120D18] text-[#EDE7F6] py-16">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+    <div>
+      <h4 class="font-serif text-xl mb-4">CHAIMOM</h4>
+      <p>Luxury perfume & lifestyle brand.</p>
+    </div>
+
+    <div>
+      <h5 class="mb-3 font-medium">Quick Links</h5>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="curate.html">Curate</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="mb-3 font-medium">Address</h5>
+      <p class="text-sm">6 Trans Amadi Industrial Layout, Port Harcourt</p>
+    </div>
+  </div>
+  <p class="text-center text-xs opacity-60 mt-10">© 2026 Chaimom</p>
+</footer>
+
+<!-- Search Modal -->
+<div id="searchModal"
+  class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-start justify-center pt-32">
+
+  <div
+    class="bg-white dark:bg-[#1B1422] rounded-2xl p-8 max-w-2xl w-full mx-4 animate-scaleIn">
+
+    <div class="flex items-center gap-4 mb-6">
+      <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+
+      <input type="text" id="searchInput"
+        placeholder="Search for perfumes, brands, scents..."
+        class="flex-1 text-xl outline-none bg-transparent text-[#1F1A24] dark:text-[#EDE7F6]">
+
+      <button onclick="closeSearch()" class="opacity-50 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="searchResults" class="space-y-3 max-h-96 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- Floating Chat -->
+<div class="floating-chat" onclick="openChatSelector()">
+  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+</div>
+
+<div id="chatSelector" class="hidden chat-modal-bg flex items-center justify-center">
+  <div class="bg-white rounded-2xl p-6 w-80">
+    <h3 class="font-serif text-xl mb-4">Chat with Chaimom</h3>
+
+    <button onclick="openSiteChat()"
+      class="w-full mb-3 py-3 rounded-full bg-gradient-to-r from-plum to-plumDark text-white">
+      On-site Chat
+    </button>
+
+    <a href="https://wa.me/2347041186365" target="_blank"
+      class="block text-center w-full py-3 rounded-full border border-plum text-plum">
+      WhatsApp Chat
+    </a>
+
+    <button onclick="closeChatSelector()" class="mt-4 text-sm opacity-60 w-full">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<div id="siteChatBox" class="hidden chat-box">
+  <div class="p-4 border-b flex justify-between items-center">
+    <p class="font-medium">Chaimom Support</p>
+    <button onclick="closeSiteChat()">✕</button>
+  </div>
+
+  <div id="chatMessages" class="chat-messages"></div>
+
+  <div class="p-3 border-t flex gap-2">
+    <input id="chatInput" class="flex-1 border rounded-full px-4 py-2">
+   <button type="button" onclick="handleUserSend()">Send</button>
+  </div>
+</div>
+
+<script>
+function handleUserSend() {
+  const input = document.getElementById("chatInput");
+  if (!input.value.trim()) return;
+
+  sendUserMessage(input.value);
+  input.value = "";
+  renderMessages("chatMessages");
+}
+</script>
+
+
+
+<!-- ================= TOAST ================= -->
+<div id="toast" class="fixed bottom-24 right-6 hidden bg-black text-white px-4 py-2 rounded-full text-sm">
+  Added to cart ✓
+</div>
+
+<!-- ================= JS ================= -->
+ <script src="ui.js"></script>
+ <script src="chat-manager.js"></script>
+
+<script>
+  let count = Number(localStorage.getItem('cartCount')) || 0;
+  document.getElementById('cartCount').innerText = count;
+
+  function addToCart() {
+    count++;
+    localStorage.setItem('cartCount', count);
+    document.getElementById('cartCount').innerText = count;
+    const toast = document.getElementById('toast');
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 2000);
+  }
+
+  function toggleDark() {
+    document.documentElement.classList.toggle('dark');
+  }
+
+  function toggleChat() {
+    document.getElementById('chatMenu').classList.toggle('hidden');
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  }
+
+  const chatKey = 'chaimom_chat_messages';
+
+  function openChatSelector() {
+    document.getElementById('chatSelector').classList.remove('hidden');
+  }
+
+  function closeChatSelector() {
+    document.getElementById('chatSelector').classList.add('hidden');
+  }
+
+  function openSiteChat() {
+    closeChatSelector();
+    document.getElementById('siteChatBox').classList.remove('hidden');
+    loadMessages();
+  }
+
+  function closeSiteChat() {
+    document.getElementById('siteChatBox').classList.add('hidden');
+  }
+
+  function loadMessages() {
+    const messages = JSON.parse(localStorage.getItem(chatKey)) || [];
+    const container = document.getElementById('chatMessages');
+    container.innerHTML = '';
+
+    messages.forEach(msg => {
+      const div = document.createElement('div');
+      div.className = msg.sender === 'user'
+        ? 'chat-bubble-user'
+        : 'chat-bubble-admin';
+      div.textContent = msg.text;
+      container.appendChild(div);
+    });
+
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    if (!input.value.trim()) return;
+
+    const messages = JSON.parse(localStorage.getItem(chatKey)) || [];
+    messages.push({ sender: 'user', text: input.value });
+
+    localStorage.setItem(chatKey, JSON.stringify(messages));
+    input.value = '';
+    loadMessages();
+  }
+
+  const products = [
+    { name: "Velvet Bloom", price: "₦45,000" },
+    { name: "Golden Aura", price: "₦52,000" },
+    { name: "Soft Muse", price: "₦39,000" },
+    { name: "Midnight Pearl", price: "₦60,000" },
+    { name: "My Way", price: "₦65,000" }, 
+  ];
+
+  function openSearch() {
+    document.getElementById('searchModal').classList.remove('hidden');
+    document.getElementById('searchInput').focus();
+  }
+
+  function closeSearch() {
+    document.getElementById('searchModal').classList.add('hidden');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function () {
+    const query = this.value.toLowerCase();
+    const results = document.getElementById('searchResults');
+    results.innerHTML = '';
+
+    if (!query) return;
+
+    products
+      .filter(p => p.name.toLowerCase().includes(query))
+      .forEach(product => {
+        const div = document.createElement('div');
+        div.className =
+          'p-4 rounded-xl bg-lilacSoft dark:bg-[#120D18] hover:bg-lilac transition cursor-pointer';
+        div.innerHTML = `
+          <p class="font-medium">${product.name}</p>
+          <p class="text-sm opacity-60">${product.price}</p>
+        `;
+        results.appendChild(div);
+      });
+  });
+
+
+/* ========= GLOBAL PRODUCT DATABASE ========= */
+const PRODUCTS = [
+  {
+  id: 'perfume-velvet',
+    name: 'Velvet Bloom',
+    price: 45000,
+    category: 'perfumes',
+    image: 'image/front-view-bottle-designed-transparent-isolated-white-wall-removebg-preview.png',
+    description: 'Floral, elegant and feminine scent.'
+  },
+  {
+    id: 'perfume-golden',
+    name: 'Golden Aura',
+    price: 52000,
+    category: 'perfumes',
+    image: 'image/front-view-parfume-gold-colored-designed-beautiful-formed-light-wall-removebg-preview.png',
+    description: 'Warm, luxurious and radiant.'
+  },
+  {
+    id: 'perfume-midnight',
+    name: 'Midnight Pearl',
+    price: 60000,
+    category: 'perfumes',
+    image: 'image/dark-glass-bottle-with-single-liquid-drop-generative-ai-removebg-preview.png',
+    description: 'Deep, sensual and mysterious.'
+  },
+  {
+    id: 'perfume-soft',
+    name: 'Soft Muse',
+    price: 39000,
+    category: 'perfumes',
+    image: 'image/front-view-purple-silver-bottle-designed-beautiful-isolated-white-desk-removebg-preview.png',
+    description: 'Soft, powdery and romantic everyday fragrance.'
+  },
+   {
+    id: 'gift-1',
+    name: 'Signature Gift Box',
+    price: 50000,
+    category: 'gifts',
+    image: 'image/white-gift-boxes-with-red-ribbon-removebg-preview.png',
+    description: 'Premium curated gift box perfect for special occasions.'
+  },
+
+  /* ===== FEATURED LIFESTYLE ITEMS ===== */
+  {
+    id: 'lifestyle-candle',
+    name: 'Luxury Scented Candle',
+    price: 28000,
+    category: 'lifestyle',
+    image: 'image/still-life-with-aroma-diffuser-moisturizing-air-burning-candles-removebg-preview.png',
+    description: 'A calming luxury candle for ambience and relaxation.'
+  },
+  {
+    id: 'lifestyle-fan',
+    name: 'Portable Fan',
+    price: 35000,
+    category: 'lifestyle',
+    image: 'image/modern-round-desk-fan-with-simple-background-removebg-preview (1).png',
+    description: 'Stylish portable fan for home and travel.'
+  },
+  {
+    id: 'lifestyle-beads',
+    name: 'Beaded Accessories',
+    price: 22000,
+    category: 'lifestyle',
+    image: 'image/il_300x300.4695817026_1dto-removebg-preview.png',
+    description: 'Handcrafted beaded accessories with elegant design.'
+  }
+];
+
+
+localStorage.setItem('products', JSON.stringify(PRODUCTS));
+
+/* ========= CART ========= */
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+updateCartCount();
+
+function addToCartById(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  cart.push(product);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').innerText = cart.length;
+}
+
+
+</script>
+
+</body>
+</html>

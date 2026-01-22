@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          plum: '#110c17',
+          plumDark: '#3A2346',
+          lilacSoft: '#F3EDF9',
+          gold: '#C9A24D'
+        },
+        fontFamily: {
+          serif: ['Playfair Display', 'serif'],
+          sans: ['Inter', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+
+  <script>
+if (!localStorage.getItem('products')) {
+  const products = [
+    {
+      id: "velvet-rose",
+      name: "Velvet Rose",
+      price: 45000,
+      image: "image/velvet-rose.png",
+      description: "A sensual blend of deep rose petals with warm amber undertones."
+    },
+    {
+      id: "oud-noir",
+      name: "Oud Noir",
+      price: 52000,
+      image: "image/oud-noir.png",
+      description: "Bold oud layered with spices for a luxurious presence."
+    },
+    {
+      id: "luxe-gift-box",
+      name: "Luxury Gift Box",
+      price: 38000,
+      image: "image/gift-box.png",
+      description: "A curated gift box featuring fragrance, pouch, and accessories."
+    }
+  ];
+
+  localStorage.setItem("products", JSON.stringify(products));
+}
+</script>
+
+</head>
+
+<body class="bg-[#FAF9FC] min-h-screen">
+
+<!-- Back -->
+<div class="max-w-6xl mx-auto px-6 pt-8">
+
+  
+  <a href="shop.html" class="text-plum font-medium hover:underline">
+    ← Back to Shop
+  </a>
+
+  
+</div>
+
+ <div class="max-w-6xl mx-auto px-6 pt-6 flex justify-end">
+  <a href="cart.html" class="relative mr-6">
+
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5"
+             viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M2.25 3h1.386a.75.75 0 01.728.584L5.25 7.5m0 0h13.5l-1.5 9h-12m0-9L6.75 21h10.5"/>
+        </svg>
+  <span id="cartCount"
+    class="absolute -top-2 -right-2 bg-plum text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+    0
+  </span>
+</a>
+<!-- 
+<button onclick="toggleDarkMode()" class="text-xl">🌙</button> -->
+
+
+    </div>
+
+<!-- Product Card -->
+<div id="productDetails"
+  class="max-w-5xl mx-auto px-6 py-12">
+</div>
+
+<div id="toast"
+  class="fixed bottom-6 left-1/2 -translate-x-1/2
+         bg-plum text-white px-6 py-3 rounded-full
+         opacity-0 pointer-events-none transition">
+</div>
+
+
+<script src="ui.js"></script>
+
+
+<script>
+const products = JSON.parse(localStorage.getItem('products')) || [];
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id');
+const product = products.find(p => p.id === productId);
+const container = document.getElementById('productDetails');
+
+if (!product) {
+  container.innerHTML = `
+    <div class="bg-white p-12 rounded-2xl text-center">
+      <p class="text-red-500">Product not found</p>
+    </div>`;
+} else {
+  container.innerHTML = `
+    <div class="bg-white rounded-3xl shadow-xl p-10 grid md:grid-cols-2 gap-12">
+
+      <div class="bg-lilacSoft rounded-2xl p-8 flex justify-center">
+        <img src="${product.image}" class="max-h-80 object-contain">
+      </div>
+
+      <div class="flex flex-col">
+        <h1 class="font-serif text-4xl mb-4">${product.name}</h1>
+        <p class="text-plum text-2xl mb-6">₦${product.price.toLocaleString()}</p>
+        <p class="text-gray-600 mb-8">${product.description}</p>
+
+        <button onclick="addToCart('${product.id}')"
+          class="bg-plum text-white py-4 rounded-full mb-4">
+          Add to Cart
+        </button>
+
+       <!-- ACTION BUTTONS (STACKED VERTICALLY) -->
+<div class="mt-auto space-y-4">
+
+  <!-- WhatsApp Checkout -->
+  <a id="whatsappBtn"
+     target="_blank"
+     class="w-full flex items-center justify-center
+            px-6 py-4
+            rounded-full
+            bg-gradient-to-r from-plum to-plumDark
+            text-white text-base font-medium
+            hover:opacity-90 transition">
+    Checkout on WhatsApp
+  </a>
+
+  <!-- Continue Shopping -->
+  <a href="shop.html"
+     class="w-full flex items-center justify-center
+            px-6 py-4
+            rounded-full
+            border border-plum
+            text-plum text-base font-medium
+            hover:bg-plum hover:text-white transition">
+    Continue Shopping
+  </a>
+
+</div>
+
+      </div>
+    </div>
+  `;
+}
+
+const phoneNumber = "2347041186365";
+
+if (product) {
+  const message = `Hello, I'm interested in ${product.name} for ₦${product.price.toLocaleString()}`;
+  document.getElementById('whatsappBtn').href =
+    `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+}
+
+
+
+function addToCart(id) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const existing = cart.find(i => i.id === id);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  updateCartCount(); // ✅ THIS WAS MISSING
+
+  showToast(`${product.name} added to cart`);
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.remove('opacity-0');
+
+  setTimeout(() => {
+    toast.classList.add('opacity-0');
+  }, 2000);
+}
+
+
+</script>
+
+
+</body>
+</html>

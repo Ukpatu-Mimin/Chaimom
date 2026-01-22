@@ -1,0 +1,225 @@
+/* CHAIMOM Premium Animations & Effects - Upgraded for Luxury */
+
+/* Smooth scroll */
+* {
+    scroll-behavior: smooth;
+}
+
+/* Core Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Luxury Float with Glow */
+@keyframes floatGlow {
+    0%, 100% { transform: translateY(0) rotate(0); filter: drop-shadow(0 0 10px rgba(201,162,77,0.1)); }
+    50% { transform: translateY(-15px) rotate(1deg); filter: drop-shadow(0 0 20px rgba(201,162,77,0.3)); }
+}
+
+/* Pulse with Glow */
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(201,162,77,0); }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(201,162,77,0.3); }
+}
+
+/* Shimmer Luxury */
+@keyframes shimmerGold {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+/* Rotate Smooth */
+@keyframes rotateSmooth {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Bounce Soft */
+@keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Apply Classes */
+.animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+.animate-fadeInDown { animation: fadeInDown 0.8s ease-out forwards; opacity: 0; }
+.animate-fadeIn { animation: fadeIn 1s ease-in forwards; opacity: 0; }
+.animate-scaleIn { animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards; opacity: 0; }
+.animate-slideInLeft { animation: slideInLeft 0.8s ease-out forwards; opacity: 0; }
+.animate-slideInRight { animation: slideInRight 0.8s ease-out forwards; opacity: 0; }
+.animate-floatGlow { animation: floatGlow 6s ease-in-out infinite; }
+.animate-pulseGlow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-bounceSoft { animation: bounceSoft 1s ease-in-out infinite; }
+
+/* Stagger Delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Hover Effects - Luxury */
+.hover-liftGlow {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-liftGlow:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(201, 162, 77, 0.25), 0 0 20px rgba(201, 162, 77, 0.15);
+}
+
+/* Glow on Hover */
+.hover-glowGold {
+    transition: all 0.3s ease;
+}
+
+.hover-glowGold:hover {
+    box-shadow: 0 0 25px rgba(201, 162, 77, 0.4);
+}
+
+/* Scale with Glow */
+.hover-scaleGlow {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-scaleGlow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(201, 162, 77, 0.3);
+}
+
+/* Loading Spinner Luxury */
+.spinnerGold {
+    border: 4px solid rgba(201, 162, 77, 0.2);
+    border-top: 4px solid #C9A24D;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: rotateSmooth 1s linear infinite;
+}
+
+/* Shimmer Gold Effect */
+.shimmerGold {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmerGold 2s infinite;
+}
+
+/* Smooth Transitions Luxury */
+.smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass Morphism Luxury */
+.glass-effect {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(201, 162, 77, 0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* Gradient Text Gold */
+.gradient-textGold {
+    background: linear-gradient(135deg, #C9A24D 0%, #D4B068 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom Scrollbar Luxury */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#C9A24D, #D4B068);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#D4B068, #C9A24D);
+}
+
+/* Ripple Effect Gold */
+.rippleGold {
+    position: relative;
+    overflow: hidden;
+}
+
+.rippleGold::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(201, 162, 77, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.rippleGold:active::after {
+    width: 400px;
+    height: 400px;
+}
+
+/* Page Transition Fade */
+.page-transition {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Skeleton Loading Luxury */
+.skeletonGold {
+    background: linear-gradient(90deg, #f5f5f5 25%, #e0e0e0 50%, #f5f5f5 75%);
+    background-size: 200% 100%;
+    animation: shimmerGold 1.5s infinite;
+    border-radius: 12px;
+}
+
+/* Dark Mode Adjustments */
+.dark .glass-effect {
+    background: rgba(28, 28, 28, 0.9);
+    border: 1px solid rgba(201, 162, 77, 0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .animate-fadeInUp, .animate-fadeInDown, .animate-slideInLeft, .animate-slideInRight {
+        animation-duration: 0.5s;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
